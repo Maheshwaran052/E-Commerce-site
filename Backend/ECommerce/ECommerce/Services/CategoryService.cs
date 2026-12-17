@@ -27,11 +27,7 @@ namespace ECommerce.Services
                 return null;
             return _mapper.Map<CategoryResponseDto>(category);
         }
-        public async Task<IEnumerable<CategoryWithProductsDto>> GetCategoriesWithProductsAndReviews()
-        {
-            var categories = await _categoryRepository.GetCategoriesWithProductsAndReviews();
-            return _mapper.Map<IEnumerable<CategoryWithProductsDto>>(categories);
-        }
+
         public async Task<CategoryResponseDto> AddCategory(CreateCategoryDto categoryDto)
         {
             var category = _mapper.Map<Category>(categoryDto);

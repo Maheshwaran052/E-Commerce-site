@@ -43,7 +43,7 @@ namespace ECommerce.Controllers
                 createdCategory
                 );
         }
-        [HttpPut]
+        [HttpPut("{categoryId}")]
         public async Task<IActionResult> UpdateCategory([FromBody] UpdateCategoryDto categoryDto)
         {
             var updatedCategory = await _categoryService.UpdateCategory(categoryDto);

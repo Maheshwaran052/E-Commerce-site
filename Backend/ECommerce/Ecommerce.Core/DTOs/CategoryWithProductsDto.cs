@@ -8,6 +8,5 @@ namespace Ecommerce.Core.DTOs
     {
         public int CategoryId { get; set; }
         public string CategoryName { get; set; } = string.Empty;
-        public List<ProductWithReviewsDto> Products { get; set; } = new List<ProductWithReviewsDto>();
     }
 }

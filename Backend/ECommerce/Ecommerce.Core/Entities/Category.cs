@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Ecommerce.Core.Entities
 {
-    public class Category
+    public class Category : IAuditableEntity
     {
         public int CategoryId { get; set; }
 
@@ -14,6 +14,8 @@ namespace Ecommerce.Core.Entities
         
         public string Name { get; set; } = string.Empty;
 
+        public DateTime CreatedOn { get; set; }
+        public DateTime? LastUpdatedOn { get; set; }
         public ICollection<Product> Products { get; set; } = new List<Product>();
     }
 }

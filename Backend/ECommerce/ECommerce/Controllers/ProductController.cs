@@ -34,7 +34,7 @@ namespace ECommerce.Controllers
         }
 
         [HttpGet("category")]
-        public async Task<IActionResult> GetAllProductsWithCategory(int categoryId)
+        public async Task<IActionResult> GetAllProductsWithCategory()
         {
             var products = await _productService.GetAllProductsWithCategory();
             return Ok(products);

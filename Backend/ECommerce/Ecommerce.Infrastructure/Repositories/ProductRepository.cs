@@ -19,7 +19,7 @@ namespace Ecommerce.Infrastructure.Repositories
         }
         public async Task<IEnumerable<Product>> GetAllProducts()
         {
-            var products = await _context.Products.ToListAsync();
+            var products = await _context.Products.AsNoTracking().ToListAsync();
             return products;
         }
         public async Task<Product?> GetProductById(int productId)
