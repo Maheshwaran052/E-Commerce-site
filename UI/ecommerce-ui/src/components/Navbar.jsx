@@ -1,8 +1,10 @@
-
 import { Link, NavLink } from "react-router-dom";
 import { ShoppingCart, Search, User, Package, Menu } from "lucide-react";
-
+import { useCart } from "../context/CartContext";
 function Navbar() {
+  const { cart } = useCart();
+
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   const navLinkClass = ({ isActive }) =>
     `px-3 py-2 rounded-md text-sm font-medium transition ${
       isActive
@@ -15,7 +17,6 @@ function Navbar() {
       {/* Main Navbar */}
       <header className="bg-slate-900 text-white">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
-
           <Link to="/" className="shrink-0 text-2xl font-bold tracking-tight">
             Shop<span className="text-orange-400">Ease</span>
           </Link>
@@ -51,11 +52,22 @@ function Navbar() {
           </Link>
 
           {/* Cart */}
+
+          {/* Cart */}
           <Link
             to="/cart"
             className="relative flex items-center gap-2 hover:text-orange-400"
           >
-            <ShoppingCart size={24} />
+            <span className="relative">
+              <ShoppingCart size={24} />
+
+              {cartCount > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-400 px-1 text-xs font-bold text-slate-900">
+                  {cartCount}
+                </span>
+              )}
+            </span>
+
             <span className="hidden text-sm sm:inline">Cart</span>
           </Link>
         </div>
